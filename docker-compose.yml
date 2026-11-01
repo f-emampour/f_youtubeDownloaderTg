@@ -1,0 +1,152 @@
+# Top-level Docker Compose project name.
+# NOTE: '-p <name>' CLI flag and 'COMPOSE_PROJECT_NAME' environment variable take
+# higher precedence than this top-level 'name' field.
+# Explicitly set to 'youtubedl' to avoid accidental directory-based names (e.g. '19_*' in Portainer).
+name: youtubedl
+
+services:
+  postgres:
+    image: postgres:16-alpine
+    container_name: ytdl_postgres
+    restart: unless-stopped
+    environment:
+      POSTGRES_USER: ${POSTGRES_USER:-ytdl_user}
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:-ytdl_secure_pass}
+      POSTGRES_DB: ${POSTGRES_DB:-ytdl_db}
+    volumes:
+      - postgres_data:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U ${POSTGRES_USER:-ytdl_user} -d ${POSTGRES_DB:-ytdl_db}"]
+      interval: 10s
+      timeout: 5s
+      retries: 5
+    networks:
+      - ytdl_network
+
+  redis:
+    image: redis:7-alpine
+    container_name: ytdl_redis
+    restart: unless-stopped
+    command: redis-server --appendonly yes --no-appendfsync-on-rewrite yes
+    volumes:
+      - redis_data:/data
+    healthcheck:
+      test: ["CMD", "redis-cli", "ping"]
+      interval: 10s
+      timeout: 5s
+      retries: 5
+    networks:
+      - ytdl_network
+
+  web:
+    build:
+      context: .
+      dockerfile: Dockerfile
+      target: web
+    container_name: ytdl_web
+    restart: unless-stopped
+    ports:
+      - "${WEB_HOST_PORT:-8087}:8080"
+    env_file:
+      - path: .env
+        required: false
+    environment:
+      - WEB_PORT=8080
+      - ADMIN_USERNAME=${ADMIN_USERNAME:-admin}
+      - ADMIN_PASSWORD=${ADMIN_PASSWORD:-}
+      - ADMIN_PASSWORD_HASH=${ADMIN_PASSWORD_HASH:-}
+      - ADMIN_PASSWORD_RESET=${ADMIN_PASSWORD_RESET:-false}
+      - DATABASE_URL=${DATABASE_URL:-postgresql+asyncpg://ytdl_user:ytdl_secure_pass@postgres:5432/ytdl_db}
+      - REDIS_URL=${REDIS_URL:-redis://redis:6379/0}
+    depends_on:
+      postgres:
+        condition: service_healthy
+      redis:
+        condition: service_healthy
+    dns:
+      - 1.1.1.1
+      - 8.8.8.8
+    volumes:
+      - web_secrets:/config/master:rw
+      - bot_runtime_secrets:/config/runtime:rw
+      - bot_runtime_state:/config/state:rw
+      - cookie_secrets:/config/secrets:rw
+    networks:
+      - ytdl_network
+      - telegram-bots
+
+  bot:
+    build:
+      context: .
+      dockerfile: Dockerfile
+      target: bot
+    container_name: ytdl_bot
+    restart: unless-stopped
+    dns:
+      - 1.1.1.1
+      - 8.8.8.8
+    env_file:
+      - path: .env
+        required: false
+    environment:
+      - DATABASE_URL=${DATABASE_URL:-postgresql+asyncpg://ytdl_user:ytdl_secure_pass@postgres:5432/ytdl_db}
+      - REDIS_URL=${REDIS_URL:-redis://redis:6379/0}
+    volumes:
+      - bot_runtime_secrets:/config/runtime:ro
+      - bot_runtime_state:/config/state:ro
+      - cookie_secrets:/config/secrets:ro
+    depends_on:
+      postgres:
+        condition: service_healthy
+      redis:
+        condition: service_healthy
+      web:
+        condition: service_started
+    networks:
+      - ytdl_network
+      - telegram-bots
+
+  worker:
+    build:
+      context: .
+      dockerfile: Dockerfile
+      target: worker
+    container_name: ytdl_worker
+    restart: unless-stopped
+    dns:
+      - 1.1.1.1
+      - 8.8.8.8
+    env_file:
+      - path: .env
+        required: false
+    environment:
+      - DATABASE_URL=${DATABASE_URL:-postgresql+asyncpg://ytdl_user:ytdl_secure_pass@postgres:5432/ytdl_db}
+      - REDIS_URL=${REDIS_URL:-redis://redis:6379/0}
+    volumes:
+      - bot_runtime_secrets:/config/runtime:ro
+      - bot_runtime_state:/config/state:ro
+      - cookie_secrets:/config/secrets:ro
+      - temp_data:/tmp/ytdl:rw
+    depends_on:
+      postgres:
+        condition: service_healthy
+      redis:
+        condition: service_healthy
+    networks:
+      - ytdl_network
+      - telegram-bots
+
+networks:
+  ytdl_network:
+    driver: bridge
+  telegram-bots:
+    external: true
+
+volumes:
+  postgres_data:
+  redis_data:
+  web_secrets:
+  bot_runtime_secrets:
+  bot_runtime_state:
+  cookie_secrets:
+  temp_data:

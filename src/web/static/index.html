@@ -1,0 +1,1351 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Youtube Overdose — Admin Dashboard</title>
+  <link rel="stylesheet" href="/static/css/styles.css?v=2.2.0">
+</head>
+<body>
+
+<!-- Toast region -->
+<div id="toast-region" aria-live="polite" aria-label="Notifications"></div>
+
+<!-- Confirm dialog -->
+<div id="confirm-dialog" role="dialog" aria-modal="true" aria-labelledby="confirm-title">
+  <div class="confirm-box">
+    <div class="confirm-icon">
+      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M10.29 3.86L1.82 18a2 2 0 0 0 1.71 3h16.94a2 2 0 0 0 1.71-3L13.71 3.86a2 2 0 0 0-3.42 0z"/><line x1="12" y1="9" x2="12" y2="13"/><line x1="12" y1="17" x2="12.01" y2="17"/></svg>
+    </div>
+    <div class="confirm-title" id="confirm-title">Confirm Action</div>
+    <div class="confirm-message" id="confirm-message"></div>
+    <div class="confirm-actions">
+      <button class="btn btn-secondary" id="confirm-cancel">Cancel</button>
+      <button class="btn btn-danger" id="confirm-ok">Confirm</button>
+    </div>
+  </div>
+</div>
+
+<!-- Sidebar overlay (mobile) -->
+<div class="sidebar-overlay" id="sidebar-overlay"></div>
+
+<div class="shell">
+
+  <!-- ============================
+       Sidebar
+       ============================ -->
+  <aside class="sidebar" id="sidebar" aria-label="Main navigation">
+    <div class="sidebar-brand">
+      <div class="brand-badge">
+        <svg class="brand-badge__icon" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+          <path d="M22.54 6.42a2.78 2.78 0 0 0-1.95-1.96C18.88 4 12 4 12 4s-6.88 0-8.59.46A2.78 2.78 0 0 0 1.46 6.42C1 8.14 1 11.71 1 11.71s0 3.57.46 5.29a2.78 2.78 0 0 0 1.95 1.96C5.12 19.42 12 19.42 12 19.42s6.88 0 8.59-.46a2.78 2.78 0 0 0 1.96-1.96C23 15.28 23 11.71 23 11.71s0-3.57-.46-5.29z"/>
+          <polygon points="9.75 15.02 15.5 11.71 9.75 8.4 9.75 15.02" fill="currentColor"/>
+        </svg>
+      </div>
+      <div>
+        <div class="sidebar-brand__name">Youtube Overdose</div>
+        <span class="sidebar-brand__sub">Media Engine</span>
+      </div>
+    </div>
+
+    <nav class="sidebar-nav" aria-label="Sections">
+
+      <!-- Overview -->
+      <div class="nav-group">
+        <div class="nav-group__label">Overview</div>
+        <button class="nav-item active" data-section="dashboard" aria-current="page">
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><rect x="3" y="3" width="7" height="7" rx="1"/><rect x="14" y="3" width="7" height="7" rx="1"/><rect x="14" y="14" width="7" height="7" rx="1"/><rect x="3" y="14" width="7" height="7" rx="1"/></svg>
+          Dashboard
+        </button>
+        <button class="nav-item" data-section="queue">
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><polygon points="13 2 3 14 12 14 11 22 21 10 12 10 13 2"/></svg>
+          Active Queue
+        </button>
+        <button class="nav-item" data-section="jobs">
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M12 20h9"/><path d="M16.5 3.5a2.121 2.121 0 0 1 3 3L7 19l-4 1 1-4L16.5 3.5z"/></svg>
+          Job History
+        </button>
+        <button class="nav-item" data-section="cache">
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><ellipse cx="12" cy="5" rx="9" ry="3"/><path d="M21 12c0 1.66-4 3-9 3s-9-1.34-9-3"/><path d="M3 5v14c0 1.66 4 3 9 3s9-1.34 9-3V5"/></svg>
+          Media Cache
+        </button>
+      </div>
+
+      <!-- Community & Access -->
+      <div class="nav-group">
+        <div class="nav-group__label">Community & Access</div>
+        <button class="nav-item" data-section="users">
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M23 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></svg>
+          Users
+        </button>
+        <button class="nav-item" data-section="must-join">
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><rect x="3" y="11" width="18" height="11" rx="2" ry="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/></svg>
+          Must Join
+        </button>
+      </div>
+
+      <!-- Bot Customization -->
+      <div class="nav-group">
+        <div class="nav-group__label">Bot Customization</div>
+        <button class="nav-item" data-section="bot-messages">
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/><line x1="8" y1="9" x2="16" y2="9"/><line x1="8" y1="13" x2="14" y2="13"/></svg>
+          Bot Messages
+        </button>
+      </div>
+
+      <!-- Engine & Configuration -->
+      <div class="nav-group">
+        <div class="nav-group__label">Configuration</div>
+        <button class="nav-item" data-section="telegram">
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><line x1="22" y1="2" x2="11" y2="13"/><polygon points="22 2 15 22 11 13 2 9 22 2"/></svg>
+          Telegram API
+        </button>
+        <button class="nav-item" data-section="settings">
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="12" cy="12" r="3"/><path d="M19.07 4.93a10 10 0 0 1 1.87 15.28M4.93 4.93A10 10 0 0 0 3.06 20.21"/><path d="M12 2v2M12 20v2M4.22 4.22l1.42 1.42M18.36 18.36l1.42 1.42M2 12h2M20 12h2M4.22 19.78l1.42-1.42M18.36 5.64l1.42-1.42"/></svg>
+          Engine &amp; Limits
+        </button>
+        <button class="nav-item" data-section="cookies">
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M12 2a10 10 0 1 0 10 10 4 4 0 0 1-5-5 4 4 0 0 1-5-5"/><path d="M8.5 8.5v.01"/><path d="M16 15.5v.01"/><path d="M12 12v.01"/><path d="M11 17v.01"/><path d="M7 14v.01"/></svg>
+          Cookies
+        </button>
+        <button class="nav-item" data-section="ai">
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M21 16V8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73l7 4a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16z"/><polyline points="3.27 6.96 12 12.01 20.73 6.96"/><line x1="12" y1="22.08" x2="12" y2="12"/></svg>
+          AI Translation
+        </button>
+      </div>
+
+      <!-- System & Diagnostics -->
+      <div class="nav-group">
+        <div class="nav-group__label">System & Logs</div>
+        <button class="nav-item" data-section="system">
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><rect x="2" y="3" width="20" height="14" rx="2"/><line x1="8" y1="21" x2="16" y2="21"/><line x1="12" y1="17" x2="12" y2="21"/></svg>
+          Diagnostics
+        </button>
+        <button class="nav-item" data-section="logs">
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/><line x1="16" y1="13" x2="8" y2="13"/><line x1="16" y1="17" x2="8" y2="17"/><line x1="10" y1="9" x2="8" y2="9"/></svg>
+          Live Logs
+        </button>
+        <button class="nav-item" data-section="audit">
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg>
+          Audit Log
+        </button>
+      </div>
+    </nav>
+
+    <div class="sidebar-footer">
+      <div class="sidebar-user">
+        <div class="sidebar-user__avatar" aria-hidden="true">
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/></svg>
+        </div>
+        <div class="sidebar-user__info">
+          <div class="sidebar-user__name" id="admin-username-display">admin</div>
+          <div class="sidebar-user__role">Administrator</div>
+        </div>
+      </div>
+      <button class="btn btn-secondary btn-full" id="btn-logout" aria-label="Sign out">
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4"/><polyline points="16 17 21 12 16 7"/><line x1="21" y1="12" x2="9" y2="12"/></svg>
+        Sign Out
+      </button>
+    </div>
+  </aside>
+
+  <!-- ============================
+       Main
+       ============================ -->
+  <div class="main-area">
+
+    <!-- Top bar -->
+    <header class="topbar">
+      <div class="flex items-center gap-3">
+        <button class="mobile-menu-btn" id="mobile-menu-btn" aria-label="Open navigation">
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="3" y1="6" x2="21" y2="6"/><line x1="3" y1="12" x2="21" y2="12"/><line x1="3" y1="18" x2="21" y2="18"/></svg>
+        </button>
+        <span class="topbar__title" id="page-title">Dashboard</span>
+      </div>
+      <div class="topbar__right">
+        <span class="badge badge-accent">VPS · 2 Core / 4 GB</span>
+      </div>
+    </header>
+
+    <!-- Content -->
+    <main class="content-body" id="content-body">
+
+      <!-- ================================================
+           1. DASHBOARD
+           ================================================ -->
+      <section id="sec-dashboard" class="section active" aria-label="Dashboard">
+
+        <!-- System stats -->
+        <div class="grid-4">
+          <div class="card">
+            <div class="stat-card__label">
+              <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><rect x="2" y="3" width="20" height="14" rx="2"/><line x1="8" y1="21" x2="16" y2="21"/><line x1="12" y1="17" x2="12" y2="21"/></svg>
+              CPU Usage
+            </div>
+            <div class="stat-card__value" id="stat-cpu">—</div>
+          </div>
+          <div class="card">
+            <div class="stat-card__label">
+              <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><rect x="2" y="7" width="20" height="14" rx="2"/><path d="M16 7V5a2 2 0 0 0-2-2h-4a2 2 0 0 0-2 2v2"/></svg>
+              RAM Usage
+            </div>
+            <div class="stat-card__value" id="stat-ram">—</div>
+          </div>
+          <div class="card">
+            <div class="stat-card__label">
+              <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><ellipse cx="12" cy="5" rx="9" ry="3"/><path d="M21 12c0 1.66-4 3-9 3s-9-1.34-9-3"/><path d="M3 5v14c0 1.66 4 3 9 3s9-1.34 9-3V5"/></svg>
+              Disk Storage
+            </div>
+            <div class="stat-card__value" id="stat-disk">—</div>
+          </div>
+          <div class="card">
+            <div class="stat-card__label">
+              <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M22 12h-4l-3 9L9 3l-3 9H2"/></svg>
+              Temp Storage
+            </div>
+            <div class="stat-card__value" id="stat-temp">—</div>
+          </div>
+        </div>
+
+        <!-- Queue stats -->
+        <div class="grid-4">
+          <div class="card">
+            <div class="stat-card__label">
+              <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg>
+              Active Jobs
+            </div>
+            <div class="stat-card__value" id="stat-active-jobs">0 / 1</div>
+          </div>
+          <div class="card">
+            <div class="stat-card__label">
+              <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><line x1="8" y1="6" x2="21" y2="6"/><line x1="8" y1="12" x2="21" y2="12"/><line x1="8" y1="18" x2="21" y2="18"/><line x1="3" y1="6" x2="3.01" y2="6"/><line x1="3" y1="12" x2="3.01" y2="12"/><line x1="3" y1="18" x2="3.01" y2="18"/></svg>
+              Queue Length
+            </div>
+            <div class="stat-card__value" id="stat-queue-len">0</div>
+          </div>
+          <div class="card">
+            <div class="stat-card__label">
+              <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><ellipse cx="12" cy="5" rx="9" ry="3"/><path d="M21 12c0 1.66-4 3-9 3s-9-1.34-9-3"/><path d="M3 5v14c0 1.66 4 3 9 3s9-1.34 9-3V5"/></svg>
+              Cache Entries
+            </div>
+            <div class="stat-card__value" id="stat-cache-entries">0</div>
+          </div>
+          <div class="card">
+            <div class="stat-card__label">
+              <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><line x1="18" y1="20" x2="18" y2="10"/><line x1="12" y1="20" x2="12" y2="4"/><line x1="6" y1="20" x2="6" y2="14"/></svg>
+              Cache Hit Rate
+            </div>
+            <div class="stat-card__value" id="stat-cache-hitrate">0%</div>
+          </div>
+        </div>
+
+        <!-- Operational status & versions -->
+        <div class="grid-2">
+          <div class="card">
+            <div class="card__header">
+              <div class="card__title">Operational Status</div>
+            </div>
+            <div class="info-row">
+              <span class="info-row__key">Max Video Size Limit</span>
+              <span class="info-row__val bold" id="stat-max-size">1900 MB</span>
+            </div>
+            <div class="info-row">
+              <span class="info-row__key">AI Translation</span>
+              <span class="info-row__val" id="stat-ai-status">OFF</span>
+            </div>
+            <div class="info-row">
+              <span class="info-row__key">YouTube Cookies</span>
+              <span class="info-row__val" id="stat-cookie-status">OFF</span>
+            </div>
+            <div class="info-row">
+              <span class="info-row__key">Must-Join Enforcement</span>
+              <span class="info-row__val" id="stat-mj-status">OFF</span>
+            </div>
+            <div class="info-row">
+              <span class="info-row__key">Completed Jobs</span>
+              <span class="info-row__val bold text-success" id="stat-completed">0</span>
+            </div>
+            <div class="info-row">
+              <span class="info-row__key">Failed Jobs</span>
+              <span class="info-row__val bold text-danger" id="stat-failed">0</span>
+            </div>
+          </div>
+
+          <div class="card">
+            <div class="card__header">
+              <div class="card__title">Component Stack Versions</div>
+            </div>
+            <div class="info-row">
+              <span class="info-row__key">Application</span>
+              <span class="info-row__val font-mono" id="v-app">1.0.0</span>
+            </div>
+            <div class="info-row">
+              <span class="info-row__key">Python</span>
+              <span class="info-row__val font-mono" id="v-py">—</span>
+            </div>
+            <div class="info-row">
+              <span class="info-row__key">yt-dlp</span>
+              <span class="info-row__val font-mono" id="v-ytdlp">—</span>
+            </div>
+            <div class="info-row">
+              <span class="info-row__key">yt-dlp-ejs</span>
+              <span class="info-row__val font-mono" id="v-ejs">—</span>
+            </div>
+            <div class="info-row">
+              <span class="info-row__key">FFmpeg</span>
+              <span class="info-row__val font-mono" id="v-ffmpeg">—</span>
+            </div>
+            <div class="info-row">
+              <span class="info-row__key">Deno JS Runtime</span>
+              <span class="info-row__val font-mono" id="v-deno">—</span>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- ================================================
+           2. QUEUE
+           ================================================ -->
+      <section id="sec-queue" class="section" aria-label="Queue">
+        <div class="section-header">
+          <div class="section-header__left">
+            <div class="section-title">Processing Queue</div>
+            <div class="section-sub">Live view of active and waiting media jobs</div>
+          </div>
+          <div class="section-actions">
+            <button class="btn btn-warning" id="btn-queue-pause" onclick="toggleQueuePause()">
+              <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><rect x="6" y="4" width="4" height="16"/><rect x="14" y="4" width="4" height="16"/></svg>
+              Pause Queue
+            </button>
+            <button class="btn btn-danger" id="btn-queue-clear" onclick="clearQueue()">
+              <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><polyline points="3 6 5 6 21 6"/><path d="M19 6v14a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2V6m3 0V4a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2"/></svg>
+              Clear Queue
+            </button>
+            <label class="flex items-center gap-2 font-sm text-secondary" style="white-space:nowrap; margin:0;">
+              Max Concurrency:
+              <input type="number" id="queue-max-active-input" min="1" max="8" style="width:64px;">
+            </label>
+            <button class="btn btn-secondary" onclick="updateConcurrency()">Apply</button>
+          </div>
+        </div>
+
+        <div class="table-container mb-5">
+          <div class="table-toolbar">
+            <span class="table-toolbar__title">Active Processing Jobs</span>
+          </div>
+          <div class="table-scroll">
+            <table>
+              <thead>
+                <tr>
+                  <th>Job ID</th>
+                  <th>Title</th>
+                  <th>Operation</th>
+                  <th>Stage</th>
+                  <th>Progress</th>
+                  <th>Action</th>
+                </tr>
+              </thead>
+              <tbody id="tbody-active-jobs"></tbody>
+            </table>
+          </div>
+        </div>
+
+        <div class="table-container">
+          <div class="table-toolbar">
+            <span class="table-toolbar__title">Waiting in Queue (FIFO)</span>
+          </div>
+          <div class="table-scroll">
+            <table>
+              <thead>
+                <tr>
+                  <th>Position</th>
+                  <th>Job ID</th>
+                  <th>Title</th>
+                  <th>Operation</th>
+                  <th>Queued At</th>
+                  <th>Action</th>
+                </tr>
+              </thead>
+              <tbody id="tbody-queued-jobs"></tbody>
+            </table>
+          </div>
+        </div>
+      </section>
+
+      <!-- ================================================
+           3. JOBS
+           ================================================ -->
+      <section id="sec-jobs" class="section" aria-label="Job history">
+        <div class="section-header">
+          <div class="section-header__left">
+            <div class="section-title">Job History</div>
+            <div class="section-sub">Completed, failed and cancelled media jobs</div>
+          </div>
+          <div class="section-actions">
+            <input type="text" id="jobs-search" placeholder="Search title or ID…" onkeyup="loadJobs()" style="width:220px;" aria-label="Search jobs">
+            <select id="jobs-filter-status" onchange="loadJobs()" style="width:140px;" aria-label="Filter by status">
+              <option value="">All Statuses</option>
+              <option value="COMPLETED">Completed</option>
+              <option value="FAILED">Failed</option>
+              <option value="CANCELLED">Cancelled</option>
+              <option value="QUEUED">Queued</option>
+            </select>
+            <button class="btn btn-danger" id="btn-jobs-clear" onclick="clearJobs()">
+              <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><polyline points="3 6 5 6 21 6"/><path d="M19 6v14a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2V6m3 0V4a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2"/></svg>
+              Clear Jobs
+            </button>
+          </div>
+        </div>
+
+        <div class="table-container">
+          <div class="table-scroll">
+            <table>
+              <thead>
+                <tr>
+                  <th>Job ID</th>
+                  <th>Title</th>
+                  <th>Format</th>
+                  <th>Status</th>
+                  <th>Created</th>
+                  <th>Completed</th>
+                  <th>Actions</th>
+                </tr>
+              </thead>
+              <tbody id="tbody-jobs"></tbody>
+            </table>
+          </div>
+        </div>
+      </section>
+
+      <!-- ================================================
+           4. CACHE
+           ================================================ -->
+      <section id="sec-cache" class="section" aria-label="Cache">
+        <div class="section-header">
+          <div class="section-header__left">
+            <div class="section-title">Media Cache</div>
+            <div class="section-sub">Private Telegram channel cached media records</div>
+          </div>
+          <div class="section-actions">
+            <input type="text" id="cache-search" placeholder="Search title or ID…" onkeyup="loadCache()" style="width:240px;" aria-label="Search cache">
+            <button class="btn btn-danger btn-sm" id="btn-cache-clear-all" onclick="clearAllCache()" title="Delete all cache records and purge cached metadata">
+              <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true" style="width:14px;height:14px;margin-right:4px;"><polyline points="3 6 5 6 21 6"/><path d="M19 6v14a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2V6m3 0V4a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2"/><line x1="10" y1="11" x2="10" y2="17"/><line x1="14" y1="11" x2="14" y2="17"/></svg>
+              Delete All Cache
+            </button>
+          </div>
+        </div>
+
+        <div class="table-container">
+          <div class="table-scroll">
+            <table>
+              <thead>
+                <tr>
+                  <th>Source ID</th>
+                  <th>Title</th>
+                  <th>Format</th>
+                  <th>Hit Count</th>
+                  <th>File Size</th>
+                  <th>Status</th>
+                  <th>Actions</th>
+                </tr>
+              </thead>
+              <tbody id="tbody-cache"></tbody>
+            </table>
+          </div>
+        </div>
+      </section>
+
+      <!-- ================================================
+           5. USERS
+           ================================================ -->
+      <section id="sec-users" class="section" aria-label="Users">
+        <div class="section-header">
+          <div class="section-header__left">
+            <div class="section-title">Telegram Users</div>
+            <div class="section-sub">Manage bot user access, ban controls, and Must-Join whitelist</div>
+          </div>
+          <div class="section-actions" id="users-search-container">
+            <input type="text" id="users-search" placeholder="Search username or ID…" onkeyup="loadUsers()" style="width:230px;" aria-label="Search users">
+            <button type="button" class="btn btn-danger btn-sm" onclick="promptDeleteUserFromDb()" id="btn-delete-user-db" title="Permanently delete a user from database">
+              <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true" style="width:14px;height:14px;margin-right:4px;"><polyline points="3 6 5 6 21 6"/><path d="M19 6v14a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2V6m3 0V4a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2"/><line x1="10" y1="11" x2="10" y2="17"/><line x1="14" y1="11" x2="14" y2="17"/></svg>
+              Delete User from DB
+            </button>
+          </div>
+        </div>
+
+        <!-- Users View Navigation Buttons -->
+        <div class="flex gap-2 mb-4" id="users-tabs">
+          <button type="button" class="btn btn-primary btn-sm" id="btn-users-tab-all" onclick="switchUsersTab('all')">
+            👥 All Users
+          </button>
+          <button type="button" class="btn btn-secondary btn-sm" id="btn-users-tab-banned" onclick="switchUsersTab('banned')">
+            🚫 Banned Users <span class="badge badge-danger ml-1" id="badge-users-banned-count" style="display:none">0</span>
+          </button>
+          <button type="button" class="btn btn-secondary btn-sm" id="btn-users-tab-whitelist" onclick="switchUsersTab('whitelist')">
+            ⭐ Must-Join Whitelist <span class="badge badge-info ml-1" id="badge-users-whitelist-count" style="display:none">0</span>
+          </button>
+        </div>
+
+        <!-- View 1: Users Table (All or Banned) -->
+        <div id="users-view-table" class="table-container">
+          <div class="table-scroll">
+            <table>
+              <thead>
+                <tr>
+                  <th>Telegram ID</th>
+                  <th>User</th>
+                  <th>Role</th>
+                  <th>Status</th>
+                  <th>Total Jobs</th>
+                  <th>Last Active</th>
+                  <th>Actions</th>
+                </tr>
+              </thead>
+              <tbody id="tbody-users"></tbody>
+            </table>
+          </div>
+        </div>
+
+        <!-- View 2: Must-Join Whitelist Section -->
+        <div id="users-view-whitelist" class="hidden">
+          <div class="card max-w-md">
+            <div class="card__header">
+              <div class="card__title">Must-Join User Whitelist (Exemptions)</div>
+            </div>
+            <div class="alert-strip hidden mb-3" id="users-whitelist-alert" role="alert"></div>
+            <p class="font-sm text-secondary mb-3">
+              Users on this whitelist completely bypass all Must-Join channel verification checks. Enter Telegram numeric User IDs (canonical identity) or @usernames, separated by commas or newlines.
+            </p>
+            <div class="form-group mb-3">
+              <label for="users-wl-quick-add">Quick Add Whitelist Entry:</label>
+              <div class="flex gap-2">
+                <input type="text" id="users-wl-quick-add" placeholder="Telegram ID (e.g. 123456789) or @username" onkeydown="if(event.key==='Enter'){event.preventDefault();quickAddWhitelistUser();}">
+                <button type="button" class="btn btn-secondary btn-sm" onclick="quickAddWhitelistUser()">+ Add</button>
+              </div>
+            </div>
+            <div class="form-group">
+              <label>Currently Whitelisted Entries:</label>
+              <div id="users-whitelist-tags" class="flex flex-wrap gap-2 mb-2 p-2" style="background:var(--bg-input);border:1px solid var(--border);border-radius:var(--radius);min-height:42px;">
+                <span class="text-secondary font-sm">No whitelisted users yet.</span>
+              </div>
+            </div>
+            <div class="form-group">
+              <label for="users-whitelist-area">Whitelisted User IDs / Usernames (Bulk Edit):</label>
+              <textarea id="users-whitelist-area" placeholder="e.g. 123456789, @owner, 987654321" rows="4"></textarea>
+            </div>
+            <div class="flex gap-2">
+              <button type="button" class="btn btn-primary" onclick="saveUsersWhitelist()">
+                <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M19 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11l5 5v11a2 2 0 0 1-2 2z"/><polyline points="17 21 17 13 7 13 7 21"/><polyline points="7 3 7 8 15 8"/></svg>
+                Save Whitelist
+              </button>
+              <button type="button" class="btn btn-secondary" onclick="loadUsersWhitelist()">Reload</button>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- ================================================
+           6. MUST JOIN
+           ================================================ -->
+      <section id="sec-must-join" class="section" aria-label="Must Join">
+        <div class="section-header">
+          <div class="section-header__left">
+            <div class="section-title">Must-Join Enforcement</div>
+            <div class="section-sub">Require users to join channels before using the bot</div>
+          </div>
+          <div class="section-actions">
+            <button class="btn btn-secondary" id="btn-mj-toggle" onclick="toggleMustJoin()">Must Join: DISABLED</button>
+            <button class="btn btn-primary" onclick="document.getElementById('modal-add-channel').classList.add('active')">
+              <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg>
+              Add Channel
+            </button>
+          </div>
+        </div>
+
+        <div class="table-container mb-5">
+          <div class="table-scroll">
+            <table>
+              <thead>
+                <tr>
+                  <th>Channel</th>
+                  <th>Chat ID</th>
+                  <th>Join URL / Handle</th>
+                  <th>Bot Verification</th>
+                  <th>Last Error</th>
+                  <th>Status</th>
+                  <th>Last Verified</th>
+                  <th>Actions</th>
+                </tr>
+              </thead>
+              <tbody id="tbody-must-join"></tbody>
+            </table>
+          </div>
+        </div>
+      </section>
+
+      <!-- ================================================
+           BOT MESSAGES CUSTOMIZATION
+           ================================================ -->
+      <section id="sec-bot-messages" class="section" aria-label="Bot Messages">
+        <div class="section-header">
+          <div class="section-header__left">
+            <div class="section-title">Bot Message Templates</div>
+            <div class="section-sub">Configure user-facing text, interactive formatting, and dynamic placeholders</div>
+          </div>
+        </div>
+
+        <div class="grid grid-2 gap-4 mb-4">
+          <!-- 1. Welcome Message Card -->
+          <div class="card">
+            <div class="card__header">
+              <div class="flex items-center gap-2">
+                <span class="badge badge-primary">/start</span>
+                <div class="card__title">Welcome Message</div>
+              </div>
+            </div>
+            <div class="alert-strip hidden mb-3" id="bot-welcome-alert" role="alert"></div>
+            <p class="font-xs text-secondary mb-3">
+              Sent when a user starts the bot. Supports <code>{first_name}</code> to greet subscriber.
+            </p>
+            <div class="form-group">
+              <label for="bot-welcome-msg-area">Template (HTML):</label>
+              <textarea id="bot-welcome-msg-area" rows="9" placeholder="Enter /start welcome template..."></textarea>
+            </div>
+            <div class="flex gap-2">
+              <button type="button" class="btn btn-primary btn-sm" id="btn-save-welcome" onclick="saveWelcomeMessage()">
+                <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M19 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11l5 5v11a2 2 0 0 1-2 2z"/><polyline points="17 21 17 13 7 13 7 21"/><polyline points="7 3 7 8 15 8"/></svg>
+                Save Welcome
+              </button>
+              <button type="button" class="btn btn-secondary btn-sm" id="btn-reset-welcome" onclick="resetWelcomeMessage()">Reset</button>
+            </div>
+          </div>
+
+          <!-- 2. About Message Card -->
+          <div class="card">
+            <div class="card__header">
+              <div class="flex items-center gap-2">
+                <span class="badge badge-info">/about</span>
+                <div class="card__title">About Message</div>
+              </div>
+            </div>
+            <div class="alert-strip hidden mb-3" id="bot-help-alert" role="alert"></div>
+            <p class="font-xs text-secondary mb-3">
+              Sent when a user invokes /about (or /help). Author info, bot description, and credits.
+            </p>
+            <div class="form-group">
+              <label for="bot-help-msg-area">Template (HTML):</label>
+              <textarea id="bot-help-msg-area" rows="9" placeholder="Enter /about message template..."></textarea>
+            </div>
+            <div class="flex gap-2">
+              <button type="button" class="btn btn-primary btn-sm" id="btn-save-help" onclick="saveHelpMessage()">
+                <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M19 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11l5 5v11a2 2 0 0 1-2 2z"/><polyline points="17 21 17 13 7 13 7 21"/><polyline points="7 3 7 8 15 8"/></svg>
+                Save About
+              </button>
+              <button type="button" class="btn btn-secondary btn-sm" id="btn-reset-help" onclick="resetHelpMessage()">Reset</button>
+            </div>
+          </div>
+
+          <!-- 3. Must-Join Gate Card -->
+          <div class="card">
+            <div class="card__header">
+              <div class="flex items-center gap-2">
+                <span class="badge badge-warning">Gate</span>
+                <div class="card__title">Must-Join Gate Message</div>
+              </div>
+            </div>
+            <div class="alert-strip hidden mb-3" id="bot-mj-alert" role="alert"></div>
+            <p class="font-xs text-secondary mb-3">
+              Sent when channel join is required. Supports <code>{first_name}</code> and <code>{channel_list}</code>.
+            </p>
+            <div class="form-group">
+              <label for="bot-mj-msg-area">Template (HTML):</label>
+              <textarea id="bot-mj-msg-area" rows="9" placeholder="Enter must-join prompt template..."></textarea>
+            </div>
+            <div class="flex gap-2">
+              <button type="button" class="btn btn-primary btn-sm" id="btn-save-must-join" onclick="saveMustJoinMessage()">
+                <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M19 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11l5 5v11a2 2 0 0 1-2 2z"/><polyline points="17 21 17 13 7 13 7 21"/><polyline points="7 3 7 8 15 8"/></svg>
+                Save Gate
+              </button>
+              <button type="button" class="btn btn-secondary btn-sm" id="btn-reset-must-join" onclick="resetMustJoinMessage()">Reset</button>
+            </div>
+          </div>
+
+          <!-- 4. Unsupported Link Error Card -->
+          <div class="card">
+            <div class="card__header">
+              <div class="flex items-center gap-2">
+                <span class="badge badge-danger">Link Error</span>
+                <div class="card__title">Unsupported Link Message</div>
+              </div>
+            </div>
+            <div class="alert-strip hidden mb-3" id="bot-unsupported-link-alert" role="alert"></div>
+            <p class="font-xs text-secondary mb-3">
+              Sent when a user sends an unsupported non-YouTube URL (plain text messages without links are ignored).
+            </p>
+            <div class="form-group">
+              <label for="bot-unsupported-link-msg-area">Template (HTML):</label>
+              <textarea id="bot-unsupported-link-msg-area" rows="9" placeholder="Enter unsupported link error template..."></textarea>
+            </div>
+            <div class="flex gap-2">
+              <button type="button" class="btn btn-primary btn-sm" id="btn-save-unsupported-link" onclick="saveUnsupportedLinkMessage()">
+                <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M19 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11l5 5v11a2 2 0 0 1-2 2z"/><polyline points="17 21 17 13 7 13 7 21"/><polyline points="7 3 7 8 15 8"/></svg>
+                Save Message
+              </button>
+              <button type="button" class="btn btn-secondary btn-sm" id="btn-reset-unsupported-link" onclick="resetUnsupportedLinkMessage()">Reset</button>
+            </div>
+          </div>
+        </div>
+
+        <!-- HTML Formatting Guide Cheat Sheet Card -->
+        <div class="card">
+          <div class="card__header">
+            <div>
+              <div class="card__title">Telegram HTML Formatting Reference</div>
+              <div class="card__sub">All templates support official Telegram Bot API HTML tags and nested styles</div>
+            </div>
+          </div>
+          <div class="grid grid-4 gap-3 font-xs text-secondary mt-2">
+            <div>
+              <div class="font-bold text-primary mb-1">Text Styles</div>
+              <code>&lt;b&gt;bold&lt;/b&gt;</code><br>
+              <code>&lt;i&gt;italic&lt;/i&gt;</code><br>
+              <code>&lt;u&gt;underline&lt;/u&gt;</code>
+            </div>
+            <div>
+              <div class="font-bold text-primary mb-1">Inline Elements</div>
+              <code>&lt;s&gt;strikethrough&lt;/s&gt;</code><br>
+              <code>&lt;tg-spoiler&gt;spoiler&lt;/tg-spoiler&gt;</code><br>
+              <code>&lt;code&gt;inline code&lt;/code&gt;</code>
+            </div>
+            <div>
+              <div class="font-bold text-primary mb-1">Blocks & Links</div>
+              <code>&lt;pre&gt;code block&lt;/pre&gt;</code><br>
+              <code>&lt;blockquote&gt;quote&lt;/blockquote&gt;</code><br>
+              <code>&lt;a href="url"&gt;hyperlink&lt;/a&gt;</code>
+            </div>
+            <div>
+              <div class="font-bold text-primary mb-1">Template Variables</div>
+              <code>{first_name}</code> — Subscriber name<br>
+              <code>{channel_list}</code> — Required channels
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- ================================================
+           7. TELEGRAM
+           ================================================ -->
+      <section id="sec-telegram" class="section" aria-label="Telegram configuration">
+        <div class="section-header">
+          <div class="section-header__left">
+            <div class="section-title">Telegram Configuration</div>
+            <div class="section-sub">Bot API settings, architecture mode and live status</div>
+          </div>
+        </div>
+
+        <div class="grid-2">
+          <!-- Form card -->
+          <div class="card">
+            <div class="card__header">
+              <div class="card__title">API Architecture &amp; Credentials</div>
+            </div>
+
+            <!-- Inline alert -->
+            <div class="alert-strip hidden" id="telegram-alert" role="alert"></div>
+
+            <!-- Mode selector -->
+            <div class="form-group">
+              <label>Operating Mode:</label>
+              <div class="radio-group">
+                <label class="radio-option">
+                  <input type="radio" name="tg-mode-radio" value="cloud" checked onchange="onTelegramModeChange()">
+                  <div>
+                    <div class="radio-option__label">Cloud Bot API</div>
+                    <div class="radio-option__desc">Default — 50 MB upload limit (https://api.telegram.org)</div>
+                  </div>
+                </label>
+                <label class="radio-option">
+                  <input type="radio" name="tg-mode-radio" value="local" onchange="onTelegramModeChange()">
+                  <div>
+                    <div class="radio-option__label">Centralized Local Bot API Server</div>
+                    <div class="radio-option__desc">Standard production — up to 2000 MB file uploads</div>
+                  </div>
+                </label>
+              </div>
+            </div>
+
+            <!-- Derived endpoint -->
+            <div class="form-group">
+              <label for="tg-derived-endpoint">Bot API Endpoint:</label>
+              <input type="text" id="tg-derived-endpoint" value="https://api.telegram.org" readonly aria-readonly="true">
+            </div>
+
+            <!-- Bot token -->
+            <div class="form-group">
+              <label for="tg-bot-token">Bot API Token:</label>
+              <div class="input-with-btn">
+                <input type="password" id="tg-bot-token" placeholder="123456789:ABCdefGHIjklMNOpqrSTUvwxYZ" autocomplete="off">
+                <button type="button" class="btn btn-secondary btn-icon" onclick="toggleInputMask('tg-bot-token')" aria-label="Toggle token visibility">
+                  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"/><circle cx="12" cy="12" r="3"/></svg>
+                </button>
+              </div>
+              <div class="field-hint">Current active token: <span id="tg-token-masked-display" class="font-mono">Not Set</span></div>
+            </div>
+
+            <!-- Cache channel -->
+            <div class="form-group">
+              <label for="tg-cache-channel">Private Cache Channel ID:</label>
+              <input type="text" id="tg-cache-channel" placeholder="-1001234567890">
+            </div>
+
+            <div class="flex gap-2" style="flex-wrap:wrap; margin-top: var(--sp-4);">
+              <button class="btn btn-primary" id="btn-save-telegram" onclick="saveTelegramConfig()">
+                <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M19 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11l5 5v11a2 2 0 0 1-2 2z"/><polyline points="17 21 17 13 7 13 7 21"/><polyline points="7 3 7 8 15 8"/></svg>
+                Save Configuration
+              </button>
+              <button class="btn btn-secondary" onclick="testBotToken()">Test Token</button>
+              <button class="btn btn-secondary" id="btn-test-local-api" onclick="testLocalBotAPI()">Test Local API</button>
+              <button class="btn btn-secondary" onclick="testCacheChannel()">Test Channel</button>
+            </div>
+          </div>
+
+          <!-- Status & telemetry card -->
+          <div class="card">
+            <div class="card__header">
+              <div class="card__title">Live Status &amp; Telemetry</div>
+              <span class="badge badge-secondary font-mono" id="stat-tg-version">v1</span>
+            </div>
+
+            <div class="mb-4">
+              <div class="info-row">
+                <span class="info-row__key">Bot Identity &amp; Health</span>
+                <span id="badge-tg-bot" class="badge badge-danger">
+                  <span class="dot dot-danger"></span>Not Configured
+                </span>
+              </div>
+              <div class="info-row">
+                <span class="info-row__key">Active API Mode</span>
+                <span id="badge-tg-mode" class="badge badge-info">Local</span>
+              </div>
+              <div class="info-row">
+                <span class="info-row__key">Local Bot API Gateway</span>
+                <span id="badge-tg-local" class="badge badge-warning">
+                  <span class="dot dot-warning"></span>Probing…
+                </span>
+              </div>
+            </div>
+
+            <hr class="card-divider">
+            <div class="card__title mb-3" style="font-size:0.78rem; color:var(--text-muted); text-transform:uppercase; letter-spacing:0.06em;">Storage Telemetry</div>
+
+            <div class="info-row">
+              <span class="info-row__key">Worker Scratch (<code>/tmp/ytdl</code>)</span>
+              <span class="info-row__val font-mono" id="stat-worker-temp">0 MB</span>
+            </div>
+            <div class="info-row">
+              <span class="info-row__key">Host Free Space</span>
+              <span class="info-row__val font-mono" id="stat-host-free">0 GB</span>
+            </div>
+
+            <hr class="card-divider">
+            <div class="card__title mb-2">Mode Migration</div>
+            <p class="font-sm text-secondary mb-3">Safely migrate the active bot session between Local and Cloud Bot API servers with graceful logout handling.</p>
+            <div class="flex gap-2">
+              <button class="btn btn-warning" onclick="openMigrationModal('local')">
+                <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="17 8 12 3 7 8"/><line x1="12" y1="3" x2="12" y2="15"/></svg>
+                Migrate to Local
+              </button>
+              <button class="btn btn-secondary" onclick="openMigrationModal('cloud')">Migrate to Cloud</button>
+            </div>
+          </div>
+        </div>
+
+      </section>
+
+
+
+      <!-- ================================================
+           9. COOKIES
+           ================================================ -->
+      <section id="sec-cookies" class="section" aria-label="YouTube cookies">
+        <div class="section-header">
+          <div class="section-header__left">
+            <div class="section-title">YouTube Cookies</div>
+            <div class="section-sub">Authenticate with YouTube to access age-restricted or private content</div>
+          </div>
+        </div>
+
+        <div class="grid-2">
+          <div class="card">
+            <div class="card__header">
+              <div class="card__title">Cookie Status</div>
+            </div>
+            <div class="info-row">
+              <span class="info-row__key">Configured</span>
+              <span class="info-row__val" id="cookie-configured-val">Not Configured</span>
+            </div>
+            <div class="info-row">
+              <span class="info-row__key">Parsed Valid Cookies</span>
+              <span class="info-row__val font-mono" id="cookie-count-val">0</span>
+            </div>
+            <div class="info-row">
+              <span class="info-row__key">Last Updated</span>
+              <span class="info-row__val" id="cookie-updated-val">Never</span>
+            </div>
+            <div class="flex gap-2 mt-4">
+              <button class="btn btn-secondary" id="btn-cookie-toggle" onclick="toggleCookies()">Cookies: OFF</button>
+              <button class="btn btn-primary" onclick="testCookiesSubmit()">Test Cookies</button>
+              <button class="btn btn-danger" onclick="deleteCookiesFile()">
+                <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><polyline points="3 6 5 6 21 6"/><path d="M19 6v14a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2V6m3 0V4a1 1 0 0 1 1-1h4a1 1 0 0 1 1 1v2"/></svg>
+                Delete
+              </button>
+            </div>
+          </div>
+
+          <div class="card">
+            <div class="card__header">
+              <div class="card__title">Paste cookies.txt Content</div>
+            </div>
+            <div class="alert-strip hidden mb-3" id="cookies-alert" role="alert"></div>
+            <form onsubmit="pasteCookiesSubmit(event)">
+              <div class="form-group">
+                <label for="cookie-paste-area">Netscape cookie file content:</label>
+                <textarea id="cookie-paste-area" placeholder="# Netscape HTTP Cookie File&#10;.youtube.com&#9;TRUE&#9;/&#9;TRUE&#9;1780000000&#9;..." rows="7"></textarea>
+              </div>
+              <button type="submit" class="btn btn-primary">
+                <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="17 8 12 3 7 8"/><line x1="12" y1="3" x2="12" y2="15"/></svg>
+                Validate &amp; Save Cookies
+              </button>
+            </form>
+          </div>
+        </div>
+      </section>
+
+      <!-- ================================================
+           10. AI TRANSLATION
+           ================================================ -->
+      <section id="sec-ai" class="section" aria-label="AI translation">
+        <div class="section-header">
+          <div class="section-header__left">
+            <div class="section-title">AI Subtitle Translation</div>
+            <div class="section-sub">OpenAI-compatible Persian subtitle translation configuration</div>
+          </div>
+        </div>
+
+        <div class="card max-w-md">
+          <div class="alert-strip hidden mb-4" id="ai-alert" role="alert"></div>
+          <form onsubmit="saveAISettings(event)">
+            <div class="form-group">
+              <label class="inline">
+                <input type="checkbox" id="ai-enabled-toggle">
+                Enable Persian AI Subtitle Translation
+              </label>
+            </div>
+            <div class="form-group">
+              <label for="ai-provider">API Provider:</label>
+              <input type="text" id="ai-provider" value="openai">
+            </div>
+            <div class="form-group">
+              <label for="ai-base-url">API Base URL (OpenAI-compatible):</label>
+              <input type="text" id="ai-base-url" value="https://api.openai.com/v1">
+            </div>
+            <div class="form-group">
+              <label for="ai-model">Model Name:</label>
+              <input type="text" id="ai-model" value="gpt-4o-mini">
+            </div>
+            <div class="form-group">
+              <label for="ai-max-chunks">Max Translation Chunks:</label>
+              <input type="number" id="ai-max-chunks" min="0" max="1000" value="50">
+              <div class="field-hint">Limit subtitle size (10 cues/chunk). 50 chunks × 10 cues = 500 subtitle cues maximum. Set to 0 for unlimited.</div>
+            </div>
+            <div class="form-group">
+              <label for="ai-api-key-input">API Key (leave empty to keep existing):</label>
+              <input type="password" id="ai-api-key-input" placeholder="sk-…" autocomplete="off">
+              <div class="field-hint">Currently configured: <span id="ai-api-key-display">None</span></div>
+            </div>
+            <div class="flex gap-2 mt-4">
+              <button type="submit" class="btn btn-primary">
+                <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M19 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11l5 5v11a2 2 0 0 1-2 2z"/><polyline points="17 21 17 13 7 13 7 21"/><polyline points="7 3 7 8 15 8"/></svg>
+                Save Settings
+              </button>
+              <button type="button" class="btn btn-secondary" onclick="testAI()">Test Connection</button>
+            </div>
+          </form>
+        </div>
+      </section>
+
+      <!-- ================================================
+           ENGINE & DOWNLOAD SETTINGS
+           ================================================ -->
+      <section id="sec-settings" class="section" aria-label="Engine settings">
+        <div class="section-header">
+          <div class="section-header__left">
+            <div class="section-title">Engine &amp; Download Settings</div>
+            <div class="section-sub">Media extraction rules, file size limits, storage quotas and queue thresholds</div>
+          </div>
+        </div>
+
+        <div class="alert-strip hidden mb-4" id="settings-alert" role="alert"></div>
+
+        <form onsubmit="saveGlobalSettings(event)">
+          <div class="grid-2">
+            <!-- Card 1: Media & Quality Rules -->
+            <div class="card">
+              <div class="card__header">
+                <div class="card__title">Media &amp; Quality Rules</div>
+              </div>
+              <div class="form-group">
+                <label for="set-max-height">Maximum Allowed Video Resolution:</label>
+                <select id="set-max-height">
+                  <option value="2160">2160p (4K)</option>
+                  <option value="1440">1440p (2K)</option>
+                  <option value="1080" selected>1080p (Full HD)</option>
+                  <option value="720">720p (HD)</option>
+                  <option value="480">480p</option>
+                </select>
+                <div class="field-hint">Streams are offered from 144p up to this ceiling. The bot automatically detects and stream-copies the best available native video codec (H.264 / H.265) without re-encoding.</div>
+              </div>
+
+              <div class="form-group">
+                <label for="set-max-clip-duration">Maximum Clip Duration (Minutes):</label>
+                <input type="number" id="set-max-clip-duration" value="15" min="1" max="180">
+                <div class="field-hint">Maximum length allowed for user-trimmed video and audio clips (default: 15 minutes).</div>
+              </div>
+
+              <div class="form-group">
+                <label class="inline">
+                  <input type="checkbox" id="set-playlists-toggle">
+                  Allow YouTube Playlists
+                </label>
+                <div class="field-hint">Disabled by default to prevent queue flood from large playlist URLs.</div>
+              </div>
+
+              <div class="form-group">
+                <label class="inline">
+                  <input type="checkbox" id="set-mp3-toggle" checked>
+                  MP3 Audio Downloads Enabled
+                </label>
+                <div class="field-hint">High-bitrate MP3 extraction with full ID3v2 tags and square album cover art.</div>
+              </div>
+
+              <div class="form-group">
+                <label class="inline">
+                  <input type="checkbox" id="set-subs-toggle" checked>
+                  Subtitle Extraction Enabled
+                </label>
+                <div class="field-hint">Clean SRT extraction for English and Persian subtitles.</div>
+              </div>
+            </div>
+
+            <!-- Card 2: File Size & Storage Quotas -->
+            <div class="card">
+              <div class="card__header">
+                <div class="card__title">File Sizes &amp; Resource Quotas</div>
+              </div>
+
+              <div class="form-group">
+                <label for="set-max-size-local">Max Video Size — Local Bot API (MB):</label>
+                <input type="number" id="set-max-size-local" value="1900" min="10" max="2000">
+                <div class="field-hint">Allowed video download size when using Centralized Local Bot API (default: 1900 MB, max: 2000 MB).</div>
+              </div>
+
+              <div class="form-group">
+                <label for="set-max-size-cloud">Max Video Size — Cloud Bot API (MB):</label>
+                <input type="number" id="set-max-size-cloud" value="48" min="5" max="50">
+                <div class="field-hint">Allowed video download size when using standard Telegram Cloud API (max: 50 MB).</div>
+              </div>
+
+              <div class="form-group">
+                <label for="set-max-temp">Temporary Scratch Storage Limit (GB):</label>
+                <input type="number" id="set-max-temp" value="30" min="5" max="70">
+                <div class="field-hint">Safety disk quota for the <code>/tmp/ytdl</code> scratch space.</div>
+              </div>
+
+              <hr class="card-divider">
+
+              <div class="grid-2 gap-3">
+                <div class="form-group">
+                  <label for="set-max-per-user">Max Concurrent Jobs / User:</label>
+                  <input type="number" id="set-max-per-user" value="1" min="1" max="5">
+                </div>
+                <div class="form-group">
+                  <label for="set-max-queued">Max Queued Jobs / User:</label>
+                  <input type="number" id="set-max-queued" value="5" min="1" max="20">
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Card 3: Maintenance Mode & Access Control -->
+          <div class="card mt-4 mb-4">
+            <div class="card__header" style="display: flex; justify-content: space-between; align-items: center;">
+              <div class="card__title">🛠 Maintenance Mode &amp; Access Control</div>
+              <span id="badge-maintenance-status" class="badge badge-success">🟢 Normal Operation (Public)</span>
+            </div>
+            <p class="text-muted text-sm mb-3">When enabled, regular users are blocked with the notification message below, while whitelisted admin Telegram IDs and Must-Join exempt users can use and test the bot freely.</p>
+
+            <div class="form-group">
+              <label class="inline">
+                <input type="checkbox" id="set-maint-toggle" onchange="updateMaintenanceBadge()">
+                <b>Enable Maintenance Mode (Admins Only)</b>
+              </label>
+              <div class="field-hint">Activate during updates or beta testing so regular users cannot send jobs.</div>
+            </div>
+
+            <div class="form-group">
+              <label for="set-maint-admins">Admin Telegram User IDs / Usernames:</label>
+              <input type="text" id="set-maint-admins" placeholder="e.g. 123456789, 987654321, @admin_user">
+              <div class="field-hint">Comma- or space-separated Telegram user IDs and usernames permitted to use the bot during maintenance.</div>
+            </div>
+
+            <div class="form-group">
+              <label for="set-maint-msg">Maintenance Notice Message (HTML):</label>
+              <textarea id="set-maint-msg" rows="3" placeholder="🛠 &lt;b&gt;Bot Under Maintenance&lt;/b&gt;&#10;&#10;We are currently performing updates. Please try again shortly!"></textarea>
+              <div class="field-hint">The notification sent to standard users when maintenance mode is active.</div>
+            </div>
+          </div>
+
+          <div class="mt-4">
+            <button type="submit" class="btn btn-primary" id="btn-save-settings">
+              <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M19 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11l5 5v11a2 2 0 0 1-2 2z"/><polyline points="17 21 17 13 7 13 7 21"/><polyline points="7 3 7 8 15 8"/></svg>
+              Save Engine Settings
+            </button>
+          </div>
+        </form>
+      </section>
+
+      <!-- ================================================
+           12. SYSTEM
+           ================================================ -->
+      <section id="sec-system" class="section" aria-label="System status">
+        <div class="section-header">
+          <div class="section-header__left">
+            <div class="section-title">System Health</div>
+            <div class="section-sub">Service readiness and infrastructure telemetry</div>
+          </div>
+        </div>
+
+        <div class="grid-2">
+          <div class="card">
+            <div class="card__header">
+              <div class="card__title">Service Readiness</div>
+            </div>
+            <div class="info-row">
+              <span class="info-row__key">Application</span>
+              <span class="info-row__val text-success bold">HEALTHY</span>
+            </div>
+            <div class="info-row">
+              <span class="info-row__key">PostgreSQL Database</span>
+              <span class="info-row__val" id="sys-ready-db">—</span>
+            </div>
+            <div class="info-row">
+              <span class="info-row__key">Redis Queue &amp; Locks</span>
+              <span class="info-row__val" id="sys-ready-redis">—</span>
+            </div>
+          </div>
+
+          <div class="card">
+            <div class="card__header">
+              <div class="card__title">Raw Metrics</div>
+            </div>
+            <p class="font-sm text-secondary mb-4">Prometheus endpoint available at <code>/metrics</code></p>
+            <a href="/metrics" target="_blank" rel="noopener" class="btn btn-secondary">
+              <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/><polyline points="15 3 21 3 21 9"/><line x1="10" y1="14" x2="21" y2="3"/></svg>
+              View /metrics
+            </a>
+          </div>
+        </div>
+      </section>
+
+      <!-- ================================================
+           13. LOGS
+           ================================================ -->
+      <section id="sec-logs" class="section" aria-label="System logs">
+        <div class="section-header">
+          <div class="section-header__left">
+            <div class="section-title">Structured System Logs</div>
+            <div class="section-sub">Latest 100 structured log entries from all services</div>
+          </div>
+          <div class="section-actions">
+            <button class="btn btn-secondary" onclick="loadLogs()">
+              <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><polyline points="1 4 1 10 7 10"/><path d="M3.51 15a9 9 0 1 0 .49-3.44"/></svg>
+              Refresh
+            </button>
+          </div>
+        </div>
+        <div class="log-box" id="log-display" role="log" aria-live="polite">Loading logs…</div>
+      </section>
+
+      <!-- ================================================
+           14. AUDIT LOG
+           ================================================ -->
+      <section id="sec-audit" class="section" aria-label="Audit log">
+        <div class="section-header">
+          <div class="section-header__left">
+            <div class="section-title">Security Audit Trail</div>
+            <div class="section-sub">Administrative actions and authentication events</div>
+          </div>
+        </div>
+
+        <div class="table-container">
+          <div class="table-scroll">
+            <table>
+              <thead>
+                <tr>
+                  <th>ID</th>
+                  <th>Action</th>
+                  <th>Admin</th>
+                  <th>Details</th>
+                  <th>Timestamp</th>
+                </tr>
+              </thead>
+              <tbody id="tbody-audit"></tbody>
+            </table>
+          </div>
+        </div>
+      </section>
+
+    </main>
+  </div><!-- .main-area -->
+</div><!-- .shell -->
+
+<!-- ============================================================
+     LOGIN MODAL
+     ============================================================ -->
+<div id="login-modal" class="login-modal" role="dialog" aria-modal="true" aria-labelledby="login-heading">
+  <div class="login-card">
+    <div class="login-card__logo">
+      <div class="brand-badge brand-badge--lg">
+        <svg class="brand-badge__icon" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+          <path d="M22.54 6.42a2.78 2.78 0 0 0-1.95-1.96C18.88 4 12 4 12 4s-6.88 0-8.59.46A2.78 2.78 0 0 0 1.46 6.42C1 8.14 1 11.71 1 11.71s0 3.57.46 5.29a2.78 2.78 0 0 0 1.95 1.96C5.12 19.42 12 19.42 12 19.42s6.88 0 8.59-.46a2.78 2.78 0 0 0 1.96-1.96C23 15.28 23 11.71 23 11.71s0-3.57-.46-5.29z"/>
+          <polygon points="9.75 15.02 15.5 11.71 9.75 8.4 9.75 15.02" fill="currentColor"/>
+        </svg>
+      </div>
+      <div>
+        <div class="login-card__brand">Youtube Overdose</div>
+        <div class="login-card__sub">Admin Dashboard</div>
+      </div>
+    </div>
+
+    <h2 id="login-heading">Sign In</h2>
+
+    <div id="login-error" class="alert-strip alert-strip--danger hidden" role="alert"></div>
+
+    <form id="login-form">
+      <div class="form-group">
+        <label for="login-username">Username</label>
+        <input type="text" id="login-username" value="admin" autocomplete="username" required>
+      </div>
+      <div class="form-group">
+        <label for="login-password">Password</label>
+        <input type="password" id="login-password" placeholder="Enter admin password" autocomplete="current-password" required>
+      </div>
+      <button type="submit" class="btn btn-primary btn-full btn-lg mt-4">
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M15 3h4a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2h-4"/><polyline points="10 17 15 12 10 7"/><line x1="15" y1="12" x2="3" y2="12"/></svg>
+        Sign In
+      </button>
+    </form>
+  </div>
+</div>
+
+<!-- ============================================================
+     ADD CHANNEL MODAL
+     ============================================================ -->
+<div id="modal-add-channel" class="modal" role="dialog" aria-modal="true" aria-labelledby="modal-add-channel-title">
+  <div class="modal-box">
+    <div class="modal-header">
+      <div class="modal-title" id="modal-add-channel-title">Add Required Channel</div>
+      <button class="modal-close" onclick="document.getElementById('modal-add-channel').classList.remove('active')" aria-label="Close">
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg>
+      </button>
+    </div>
+    <div class="modal-body">
+      <div class="alert-strip alert-strip--danger hidden mb-3" id="add-channel-alert" role="alert"></div>
+      <form onsubmit="addChannelModalSubmit(event)" id="form-add-channel">
+        <div class="form-group">
+          <label for="mj-chat-id">Channel Identifier (Chat ID or @username):</label>
+          <input type="text" id="mj-chat-id" placeholder="-1001234567890 or @mychannel" required>
+          <div class="field-hint">Simply enter the numeric Chat ID or public @username. The channel title, handle, and invite link are fetched automatically from Telegram!</div>
+        </div>
+        <div class="form-group">
+          <label for="mj-title">Channel Title (Optional override):</label>
+          <input type="text" id="mj-title" placeholder="Auto-detected from Telegram (or enter custom title)">
+        </div>
+        <div class="form-group">
+          <label for="mj-username">Public Username (Optional override, without @):</label>
+          <input type="text" id="mj-username" placeholder="Auto-detected (or enter custom handle)">
+        </div>
+        <div class="form-group">
+          <label for="mj-invite">Invite Link (Optional override):</label>
+          <input type="text" id="mj-invite" placeholder="Auto-detected (or enter custom invite link)">
+        </div>
+      </form>
+    </div>
+    <div class="modal-footer">
+      <button type="button" class="btn btn-secondary" onclick="document.getElementById('modal-add-channel').classList.remove('active')">Cancel</button>
+      <button type="submit" form="form-add-channel" class="btn btn-primary">Add Channel</button>
+    </div>
+  </div>
+</div>
+
+<!-- ============================================================
+     MIGRATION MODAL
+     ============================================================ -->
+<div id="modal-migration" class="modal" role="dialog" aria-modal="true" aria-labelledby="modal-migration-title">
+  <div class="modal-box">
+    <div class="modal-header">
+      <div class="modal-title" id="modal-migration-title">Telegram Mode Migration</div>
+      <button class="modal-close" onclick="document.getElementById('modal-migration').classList.remove('active')" aria-label="Close">
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg>
+      </button>
+    </div>
+    <div class="modal-body">
+      <div class="alert-strip alert-strip--warning mb-4" id="migration-warning" role="alert">
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M10.29 3.86L1.82 18a2 2 0 0 0 1.71 3h16.94a2 2 0 0 0 1.71-3L13.71 3.86a2 2 0 0 0-3.42 0z"/><line x1="12" y1="9" x2="12" y2="13"/><line x1="12" y1="17" x2="12.01" y2="17"/></svg>
+        <span id="migration-warning-text"></span>
+      </div>
+      <p id="migration-desc" class="font-sm text-secondary"></p>
+    </div>
+    <div class="modal-footer">
+      <button type="button" class="btn btn-secondary" onclick="document.getElementById('modal-migration').classList.remove('active')">Cancel</button>
+      <button type="button" class="btn btn-warning" id="btn-confirm-migration" onclick="executeMigration()">Confirm &amp; Migrate</button>
+    </div>
+  </div>
+</div>
+
+<!-- ============================================================
+     DELETE USER MODAL
+     ============================================================ -->
+<div id="modal-delete-user" class="modal" role="dialog" aria-modal="true" aria-labelledby="modal-delete-user-title">
+  <div class="modal-box">
+    <div class="modal-header">
+      <div class="modal-title" id="modal-delete-user-title">Delete User from Database</div>
+      <button class="modal-close" onclick="closeDeleteUserModal()" aria-label="Close">
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg>
+      </button>
+    </div>
+    <div class="modal-body">
+      <div class="alert-strip alert-strip--warning mb-3">
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M10.29 3.86L1.82 18a2 2 0 0 0 1.71 3h16.94a2 2 0 0 0 1.71-3L13.71 3.86a2 2 0 0 0-3.42 0z"/><line x1="12" y1="9" x2="12" y2="13"/><line x1="12" y1="17" x2="12.01" y2="17"/></svg>
+        <span>This will permanently delete the user, their job requests, and logs from PostgreSQL.</span>
+      </div>
+      <p class="font-sm text-secondary mb-3">
+        Enter the Telegram User ID (e.g. <code>123456789</code>) or <code>@username</code> to delete:
+      </p>
+      <div class="form-group mb-2">
+        <label for="input-delete-user-id">Telegram User ID or @username:</label>
+        <input type="text" id="input-delete-user-id" placeholder="e.g. 123456789 or @username" onkeydown="if(event.key==='Enter'){event.preventDefault();submitDeleteUserFromDb();}">
+      </div>
+    </div>
+    <div class="modal-footer">
+      <button type="button" class="btn btn-secondary" onclick="closeDeleteUserModal()">Cancel</button>
+      <button type="button" class="btn btn-danger" onclick="submitDeleteUserFromDb()">Delete User Permanently</button>
+    </div>
+  </div>
+</div>
+
+<script src="/static/js/api.js?v=2.2.0"></script>
+<script src="/static/js/components.js?v=2.2.0"></script>
+<script src="/static/js/app.js?v=2.2.0"></script>
+</body>
+</html>
